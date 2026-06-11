@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Handball Bundesliga Dashboard</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🤾 Handball Bundesliga Analytics Dashboard</h1>
+    <p>Interaktivna analiza performansi rukometnih igrača kroz sezone</p>
+</header>
+
+<section class="filters">
+    <div>
+        <label>Sezona</label>
+        <select id="seasonFilter"></select>
+    </div>
+
+    <div>
+        <label>Klub</label>
+        <select id="teamFilter"></select>
+    </div>
+
+    <div>
+        <label>Pozicija</label>
+        <select id="positionFilter"></select>
+    </div>
+
+    <div>
+        <label>Statistika za trend</label>
+        <select id="metricFilter">
+            <option value="Goals">Ukupno golova</option>
+            <option value="Penalty Goals">Zabijeni penali</option>
+            <option value="Assists">Asistencije</option>
+            <option value="Blocks">Blokovi</option>
+            <option value="Steals">Ukradene lopte</option>
+            <option value="Technical Faults">Tehničke greške</option>
+            <option value="2 Min Exclusion">2 min isključenja</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Min. utakmica: <span id="gamesValue">0</span></label>
+        <input type="range" id="gamesFilter" min="0" max="40" value="0">
+    </div>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi"><h3>Igrača</h3><p id="kpiPlayers"></p></div>
+    <div class="kpi"><h3>Golovi</h3><p id="kpiGoals"></p></div>
+    <div class="kpi"><h3>Penali</h3><p id="kpiPenalties"></p></div>
+    <div class="kpi"><h3>Asistencije</h3><p id="kpiAssists"></p></div>
+    <div class="kpi"><h3>Učinkovitost</h3><p id="kpiAccuracy"></p></div>
+</section>
+
+<main class="dashboard">
+    <div class="card" data-chart="bar"><h2>1. Top 10 strijelaca</h2><div id="barChart"></div></div>
+    <div class="card" data-chart="scatter"><h2>2. Golovi vs učinkovitost</h2><div id="scatterPlot"></div></div>
+    <div class="card" data-chart="box"><h2>3. Učinkovitost po pozicijama</h2><div id="boxPlot"></div></div>
+    <div class="card" data-chart="line"><h2>4. Trend odabrane statistike</h2><div id="lineChart"></div></div>
+    <div class="card" data-chart="heatmap"><h2>5. Heatmap klubova</h2><div id="heatmap"></div></div>
+    <div class="card" data-chart="assist"><h2>6. Najviše asistencija</h2><div id="assistChart"></div></div>
+    <div class="card" data-chart="discipline"><h2>7. Disciplina igrača</h2><div id="disciplineChart"></div></div>
+    <div class="card" data-chart="pie"><h2>8. Udio golova po pozicijama</h2><div id="pieChart"></div></div>
+</main>
+
+<section class="table-card">
+    <h2>Tablični prikaz najboljih igrača</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Igrač</th>
+                <th>Klub</th>
+                <th>Pozicija</th>
+                <th>Sezona</th>
+                <th>Utakmice</th>
+                <th>Golovi</th>
+                <th>Penali</th>
+                <th>Asistencije</th>
+                <th>Učinkovitost</th>
+            </tr>
+        </thead>
+        <tbody id="dataTable"></tbody>
+    </table>
+</section>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <button id="closeModal">Zatvori ✕</button>
+        <h2 id="modalTitle"></h2>
+        <div id="modalChart"></div>
+    </div>
+</div>
+
+<div id="tooltip"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
